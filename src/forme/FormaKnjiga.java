@@ -6,6 +6,7 @@ package forme;
 
 import controller.Controller;
 import java.util.List;
+import java.util.Random;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
@@ -187,7 +188,11 @@ public class FormaKnjiga extends javax.swing.JDialog {
        }
         Zanr zanr = (Zanr) jComboBoxZanr.getSelectedItem();
         Autor odabraniAutor = (Autor) jComboBoxAutori.getSelectedItem();
-        Knjiga novaKnjiga = new Knjiga(naziv, odabraniAutor, isbn, godIzdanja, zanr);
+        
+        Random rand = new Random();
+        int id = 101 + rand.nextInt(Integer.MAX_VALUE - 100);
+        
+        Knjiga novaKnjiga = new Knjiga(id, naziv, odabraniAutor, isbn, godIzdanja, zanr);
         
         kontroler.dodajKnjigu(novaKnjiga);
         gf.osveziTabelu();
@@ -216,6 +221,8 @@ public class FormaKnjiga extends javax.swing.JDialog {
         knjigazaizmenu.setGodinaIzdanja(godIzdanja);
         knjigazaizmenu.setZanr(zanr);
         
+        kontroler.azurirajKnjigu(knjigazaizmenu);
+        
         gf.osveziTabelu();
         JOptionPane.showMessageDialog(this, "Knjiga je uspesno izmenjena!","Uspesno", JOptionPane.INFORMATION_MESSAGE);
         this.dispose();
@@ -224,39 +231,7 @@ public class FormaKnjiga extends javax.swing.JDialog {
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the dialog */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            @Override
-            public void run() {
-                FormaKnjiga dialog = new FormaKnjiga(new javax.swing.JFrame(), true);
-                dialog.addWindowListener(new java.awt.event.WindowAdapter() {
-                    @Override
-                    public void windowClosing(java.awt.event.WindowEvent e) {
-                        System.exit(0);
-                    }
-                });
-                dialog.setVisible(true);
-            }
-        });
-    }
+    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButtonDodaj;
@@ -276,7 +251,7 @@ public class FormaKnjiga extends javax.swing.JDialog {
 
     private void popuniComboBoxAutorima() {
         jComboBoxAutori.removeAllItems();
-        List<Autor> autori = Controller.getInstance().getListaAutora();
+        List<Autor> autori = Controller.getInstance().ucitajListuAutoraIzBaze();
         
        for(Autor autor: autori) {
            jComboBoxAutori.addItem(autor);

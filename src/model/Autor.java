@@ -11,6 +11,7 @@ import java.util.Objects;
  * @author nikol
  */
 public class Autor {
+    private int id;
     private String ime;
     private String prezime;
     private int godinRodjenja;
@@ -26,6 +27,17 @@ public class Autor {
         this.biografija = biografija;
     }
     
+    public Autor(int id, String ime, String prezime, int godinRodjenja, String biografija) {
+        this.ime = ime;
+        this.prezime = prezime;
+        this.godinRodjenja = godinRodjenja;
+        this.biografija = biografija;
+        this.id = id;
+    }
+
+    public int getId() {
+        return id;
+    }
 
     public String getIme() {
         return ime;
@@ -58,6 +70,12 @@ public class Autor {
     public void setBiografija(String biografija) {
         this.biografija = biografija;
     }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+    
+    
 
     @Override
     public String toString() {
